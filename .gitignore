@@ -1,0 +1,13 @@
+.idea/
+node_modules/
+.env
+temp/
+.vscode/
+.DS_Store
+*.log
+*.tmp
+pycache/
+__pycache__/
+*.pyc
+dist/
+build/

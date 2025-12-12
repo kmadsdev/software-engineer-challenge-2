@@ -150,20 +150,15 @@ Regras:
 
 - Coletor de métricas:
     - Managed Service for Prometheus (ou Prometheus no cluster se preferir self-managed). Use o exporter scraping nos endpoints dos serviços. 
-Google Cloud Documentation
 
 - Visualização:
     - Grafana (deploy em GKE ou Grafana Cloud). Grafana consome Prometheus (Managed Prometheus) para dashboards. 
-d3vtech.com
 
 - Alerting:
     - Prometheus Alertmanager (self-managed) ou Cloud Monitoring Alerting integrado ao Managed Prometheus para escalonamento/notifications. 
-Google Cloud
-+1
 
 - Logs:
     - Cloud Logging (Stackdriver) ingestion: envie logs do stdout/stderr dos containers (JSON), com labels (service, pod, alert_id quando aplicável). Cloud Logging suporta análise, alertas e export para BigQuery / storage. 
-Google Cloud
 
 - Tracing (opcional, recomendado):
     - OpenTelemetry → Cloud Trace / Jaeger para traces distribuídos.
@@ -195,7 +190,6 @@ Google Cloud
 - Cloud Build / GitHub Actions — pipelines de CI/CD para build, tests e push de imagens.
 - Terraform — IaC para criar GKE, Cloud SQL, roles, service accounts.
 - Workload Identity — evitar chaves de serviço, fazer o mapeamento entre service accounts GCP e service accounts K8s. (melhor prática de segurança). 
-Grafana Labs
 
 ### Arquitetura do GCP
 ```
