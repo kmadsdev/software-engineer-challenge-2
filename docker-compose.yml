@@ -1,26 +1,6 @@
-version: "3.9"
-
-services:
-    db:
-        image: mysql:8.0
-        container_name: observability_mysql
-        command: --default-authentication-plugin=mysql_native_password
-        restart: unless-stopped
-        ports:
-            - "3306:3306"
-        environment:
-        MYSQL_ROOT_PASSWORD: picpay
-        MYSQL_DATABASE: alerts_db
-        MYSQL_USER: appuser
-        MYSQL_PASSWORD: apppass
-        volumes:
-            - db_data:/var/lib/mysql
-            - ./seed/alerts-list.csv:/docker-entrypoint-initdb.d/alerts-list.csv
-        healthcheck:
-        test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
-        interval: 5s
-        timeout: 5s
-        retries: 10
-
-volumes:
-    db_data:
+FROM hyperf/hyperf:8.3-alpine-v3.19-swoole
+WORKDIR /opt/www
+COPY . /opt/www
+RUN composer install --no-dev --optimize-autoloader
+EXPOSE 9501
+CMD ["php", "bin/hyperf.php", "start"]
