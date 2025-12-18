@@ -1,0 +1,6 @@
+textual>=0.86.0
+rich>=13.7.0
+requests>=2.32.0
+
+[dev]
+ruff>=0.8.0

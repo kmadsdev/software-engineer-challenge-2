@@ -1,0 +1,75 @@
+/* Minimal, modern, low-saturation palette */
+
+Screen {
+  background: #0b1020;
+  color: #d6deeb;
+}
+
+/* Common layouts */
+#dash-alerts, #alerts-table {
+  width: 1fr;
+  padding: 0 1;
+}
+
+#dash-summary, #alerts-detail {
+  width: 42;
+  padding: 0 1;
+}
+
+#alerts-detail {
+  border: tall #263155;
+  background: #0f1730;
+}
+
+#header {
+  background: #111a33;
+  color: #d6deeb;
+}
+
+#sidebar {
+  background: #0f1730;
+  color: #d6deeb;
+}
+
+#content {
+  background: #0b1020;
+}
+
+/* Subtle accent */
+.-accent {
+  color: #7aa2f7;
+}
+
+.-muted {
+  color: #96a3b2;
+}
+
+/* Tables */
+DataTable {
+  background: #0b1020;
+}
+
+DataTable > .datatable--header {
+  background: #111a33;
+  color: #d6deeb;
+}
+
+/* Buttons */
+Button {
+  background: #111a33;
+  border: tall #263155;
+}
+
+Button:hover {
+  border: tall #7aa2f7;
+}
+
+Button.-primary {
+  background: #16224a;
+  border: tall #7aa2f7;
+}
+
+Input {
+  background: #0f1730;
+  border: tall #263155;
+}
