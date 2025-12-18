@@ -1,0 +1,4 @@
+name,metric,operator,threshold,enabled
+High CPU,cpu_usage,>,80,1
+High Memory,memory_usage,>,75,1
+Low Disk,disk_free,<,10,1
