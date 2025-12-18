@@ -1,52 +1,89 @@
-# Copilot instructions (swe-challenge)
+# Copilot instructions (swe-observability-challenge)
 
-## Project shape (big picture)
-- Root folder is a Docker-first challenge workspace with multiple components:
-  - `api/`: PHP 8.1+ Hyperf (Swoole) HTTP API (this is the only full backend app currently present).
-  - `metric-generator/`: container image for generating metrics/load (see `metric-generator.sh`).
-  - `TUI/`: Python terminal UI (`TUI/main.py`).
-- The root `README.md` describes a Go microservices target architecture, but the implemented backend in this repo is the Hyperf app under `api/`.
+## Big picture (source of truth)
+- Source-of-truth priority: `code` → `docker-compose` → `config` → `documentation`.
+- Treat root `README.md` as non-authoritative/outdated.
+- Mental model: a single Hyperf (PHP + Swoole) API that ingests metrics, evaluates alerts, creates incidents, and exposes `/health` + `/metrics`, orchestrated by Docker Compose.
 
-## API (Hyperc/Swoole)
-- Entrypoint: `api/bin/hyperf.php` (`composer start` runs `php ./bin/hyperf.php start`).
-- Routing:
-  - `api/config/routes.php` registers `/` via `App\Controller\IndexController@index`.
-  - `api/routes.php` is currently empty (`Router::addServer('http', function () { ... })`).
-  - When adding endpoints, follow Hyperf Router style (`use Hyperf\HttpServer\Router\Router;`) and place handlers under `api/app/**/Controller/`.
-- Domain organization: feature folders under `api/app/` (e.g. `Alert/`, `Incident/`, `Metrics/`, `Health/`) with subfolders `Controller/`, `DTO/`, `Model/`, `Repository/`, `Service/`.
+## Do not assume
+- No Go microservices, no multiple backend services, no BFF, no React/web frontend.
+- No Kubernetes/cloud deployment, no gRPC, no event streaming, no service mesh.
 
-## Database + migrations
-- DB config: `api/config/autoload/databases.php` (defaults: host `db`, database `hyperf`, user `root`).
-- Migrations live in `api/migrations/` (e.g. alerts/incidents tables).
-- Prefer using the existing Domain `Model/Repository/Service` layering when touching persistence.
+## Stack + runtime
+- Language/runtime: PHP on Swoole.
+- PHP version: >= 8.3.
+- Database: MySQL.
+- Orchestration: Docker Compose.
 
-## Local dev (preferred)
-- Root compose is the main workspace orchestrator: `docker-compose.yml` (starts DB + supporting containers).
-- Hyperf app also has its own compose: `api/docker-compose.yml` (exposes `9501:9501`).
+## Repository structure (what matters)
+- `api/`: ONLY real backend application.
+- `docker-compose.yml`: main local orchestrator.
+- `api/docker-compose.yml`: API-specific compose for local runs.
+- `metric-generator/`: metrics/load generator container.
+- `TUI/`: Python terminal UI client.
 
-## Testing, linting, formatting (API)
-- Tests: run from `api/` via Composer
-  - `composer test` (uses `co-phpunit` + `test/bootstrap.php`, config in `api/phpunit.xml.dist`).
-- Static analysis: `composer analyse` (PHPStan; config `api/phpstan.neon.dist`, level 0).
-- Formatting: `composer cs-fix` (php-cs-fixer).
+## Backend (Hyperc/Hyperf)
+- Location: `api/`
+- Entrypoint: `api/bin/hyperf.php`
+- Start: `cd api && composer start`
+- HTTP port: `9501`
 
-## Conventions to mirror
-- Strict types are used widely (`declare(strict_types=1);`). Keep it for new PHP files.
-- Keep changes scoped to the implemented Hyperf app unless you also update docs to match.
-- If you add new routes, update the most relevant routing file (`api/routes.php` for HTTP server routes, unless the project standardizes on `config/routes.php`).
+## Routing rules
+- Primary routes file: `api/config/routes.php`
+- Secondary routes file: `api/routes.php`
+- Rule: all HTTP routes must use Hyperf Router and controller classes (no closures for real endpoints).
 
-## Quick commands (copy/paste)
+## Domain architecture (mandatory layering)
+- Style: domain-driven, layered.
+- Domains: `Alert`, `Incident`, `Metrics`, `Health` under `api/app/`.
+- Mandatory layers per domain: `Controller/`, `Service/`, `Repository/`, `Model/`, `DTO/`.
+- Responsibilities:
+  - Controllers: HTTP only (no business logic).
+  - Services: business rules + alert evaluation.
+  - Repositories: all DB access.
+  - Models: table representations.
+  - DTOs: explicit request/response schemas.
+
+## Observability logic (core scope)
+- Alerts: CRUD + enable/disable; define threshold rules for metrics.
+- Metrics ingestion:
+  - Endpoint: `/metrics/ingest`
+  - Payload: `{ "metricName": string, "appName": string, "value": number }`
+  - Behavior: evaluate metrics against enabled alerts.
+- Incidents:
+  - Trigger: alert condition met.
+  - Stored fields: `alert_id`, `timestamp`.
+
+## Logging + public endpoints
+- Request logging: JSON format on every relevant request.
+- Health endpoint: `/health`
+- Metrics endpoint: `/metrics`
+
+## Database
+- Container host: `db`
+- Database: `hyperf`
+- User: `root`
+- Migrations: `api/migrations`
+- Rules: no schema changes without migrations; persistence goes through repositories.
+
+## Local developer workflow
+- Preferred entrypoint: root `docker compose up -d` must bootstrap everything.
+- API quality commands (run from `api/`):
+  - Tests: `composer test` (co-phpunit)
+  - Static analysis: `composer analyse` (PHPStan level 0)
+  - Formatting: `composer cs-fix`
+
 ```bash
+# Preferred (root)
+docker compose up -d
+
 # API (local)
 cd api
 composer install
 composer start
 
-# API tests
-cd api
+# Quality
 composer test
-
-# API static analysis
-cd api
 composer analyse
+composer cs-fix
 ```

@@ -1,0 +1,151 @@
+{
+  "project": {
+    "name": "swe-observability-challenge",
+    "type": "docker-first backend observability challenge",
+    "status": "active development",
+    "authoritative_backend": "php-hyperf",
+    "non_authoritative_docs": ["README.md"],
+    "mental_model": "Single Hyperf (PHP + Swoole) API that ingests metrics, evaluates alerts, creates incidents, exposes health/metrics endpoints, orchestrated by Docker Compose"
+  },
+
+  "global_rules": {
+    "source_of_truth_priority": ["code", "docker-compose", "config", "documentation"],
+    "never_assume": [
+      "go microservices exist",
+      "multiple backend services",
+      "bff implementation",
+      "react or web frontend",
+      "kubernetes manifests",
+      "grpc",
+      "event streaming"
+    ],
+    "preferred_stack": {
+      "language": "PHP",
+      "framework": "Hyperc",
+      "runtime": "Swoole",
+      "php_version": ">= 8.3",
+      "database": "MySQL",
+      "orchestration": "Docker Compose"
+    }
+  },
+
+  "repository_structure": {
+    "root": {
+      "docker-compose.yml": "Primary local orchestrator (DB + generators + support)",
+      "api/": "ONLY real backend application",
+      "metric-generator/": "Metrics & load generator container",
+      "TUI/": "Python terminal UI client",
+      "README.md": "Outdated architecture reference"
+    }
+  },
+
+  "backend": {
+    "location": "api/",
+    "framework": "Hyperc",
+    "http_server": "Swoole",
+    "entrypoint": "api/bin/hyperf.php",
+    "startup_command": "composer start",
+    "exposed_port": 9501,
+
+    "routing": {
+      "primary": "api/config/routes.php",
+      "secondary": "api/routes.php",
+      "rule": "All HTTP routes must use Hyperf Router and controllers"
+    },
+
+    "domain_architecture": {
+      "style": "Domain-driven, layered",
+      "mandatory_layers": ["Controller", "Service", "Repository", "Model", "DTO"],
+      "domains": ["Alert", "Incident", "Metrics", "Health"],
+      "rules": {
+        "controllers": "HTTP only, no business logic",
+        "services": "Business rules and alert evaluation",
+        "repositories": "All DB access",
+        "models": "Table representations",
+        "dtos": "Explicit request/response schemas"
+      }
+    }
+  },
+
+  "database": {
+    "engine": "mysql",
+    "container_host": "db",
+    "database": "hyperf",
+    "user": "root",
+    "migrations_path": "api/migrations",
+    "rules": [
+      "No schema changes without migrations",
+      "Repositories must be used for persistence"
+    ]
+  },
+
+  "observability_logic": {
+    "alerts": {
+      "features": ["create", "read", "update", "delete", "enable", "disable"],
+      "purpose": "Define threshold rules for metrics"
+    },
+
+    "metrics_ingestion": {
+      "endpoint": "/metrics/ingest",
+      "payload": {
+        "metricName": "string",
+        "appName": "string",
+        "value": "number"
+      },
+      "behavior": "Evaluate metrics against enabled alerts"
+    },
+
+    "incidents": {
+      "trigger": "Alert condition met",
+      "stored_fields": ["alert_id", "timestamp"],
+      "purpose": "Persist alert violations"
+    }
+  },
+
+  "logging_and_metrics": {
+    "logs": {
+      "format": "json",
+      "required_on": "every relevant request"
+    },
+    "metrics_endpoint": "/metrics",
+    "health_endpoint": "/health"
+  },
+
+  "docker": {
+    "preferred_entry": "root docker-compose.yml",
+    "api_compose": "api/docker-compose.yml",
+    "rule": "docker compose up -d must bootstrap everything"
+  },
+
+  "testing_and_quality": {
+    "tests": {
+      "command": "composer test",
+      "framework": "co-phpunit"
+    },
+    "static_analysis": {
+      "command": "composer analyse",
+      "tool": "PHPStan",
+      "level": 0
+    },
+    "formatting": {
+      "command": "composer cs-fix"
+    }
+  },
+
+  "current_phase": {
+    "stage": "foundation + observability core",
+    "focus": [
+      "Docker stability",
+      "Hyperc boot correctness",
+      "Alert + Incident core logic",
+      "Metrics ingestion",
+      "Structured logging"
+    ],
+    "explicitly_not_in_scope": [
+      "kubernetes",
+      "cloud deployment",
+      "frontend ui",
+      "service mesh"
+    ]
+  }
+}
