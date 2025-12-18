@@ -1,26 +1,33 @@
 <?php
 declare(strict_types=1);
 namespace App\Incident\DTO;
-use Hyperf\Validation\Request\FormRequest;
 
-class CreateIncidentDTO extends FormRequest {
-    public function rules(): array {
-        return [
-            'metricName' => 'required|string',
-            'appName' => 'required|string',
-            'value' => 'required|numeric',
-        ];
+final class CreateIncidentDTO
+{
+    public function __construct(
+        public readonly string $metricName,
+        public readonly string $appName,
+        public readonly float $value,
+    ) {
     }
 
-    public function authorize(): bool {
-        return true;
+    /** @param array{metricName?: mixed, appName?: mixed, value?: mixed} $input */
+    public static function fromArray(array $input): self
+    {
+        return new self(
+            metricName: (string) ($input['metricName'] ?? ''),
+            appName: (string) ($input['appName'] ?? ''),
+            value: (float) ($input['value'] ?? 0),
+        );
     }
 
-    public function toArray(): array {
+    /** @return array{metric_name: string, app_name: string, value: float} */
+    public function toArray(): array
+    {
         return [
-            'metric_name' => $this->input('metricName'),
-            'app_name' => $this->input('appName'),
-            'value' => (float)$this->input('value'),
+            'metric_name' => $this->metricName,
+            'app_name' => $this->appName,
+            'value' => $this->value,
         ];
     }
 }

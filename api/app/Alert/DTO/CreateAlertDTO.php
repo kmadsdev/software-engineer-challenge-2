@@ -1,28 +1,36 @@
 <?php
 declare(strict_types=1);
 namespace App\Alert\DTO;
-use Hyperf\Validation\Request\FormRequest;
 
-class CreateAlertDTO extends FormRequest {
-    public function rules(): array {
-        return [
-            'name' => 'required|string',
-            'metric' => 'required|string',
-            'operator' => 'required|in:>,<,>=,<=,==',
-            'threshold' => 'required|numeric',
-        ];
+final class CreateAlertDTO
+{
+    public function __construct(
+        public readonly string $name,
+        public readonly string $metric,
+        public readonly string $operator,
+        public readonly float $threshold,
+    ) {
     }
 
-    public function authorize(): bool {
-        return true;
+    /** @param array{name?: mixed, metric?: mixed, operator?: mixed, threshold?: mixed} $input */
+    public static function fromArray(array $input): self
+    {
+        return new self(
+            name: (string) ($input['name'] ?? ''),
+            metric: (string) ($input['metric'] ?? ''),
+            operator: (string) ($input['operator'] ?? ''),
+            threshold: (float) ($input['threshold'] ?? 0),
+        );
     }
 
-    public function toArray(): array {
+    /** @return array{name: string, metric: string, operator: string, threshold: float} */
+    public function toArray(): array
+    {
         return [
-            'name' => $this->input('name'),
-            'metric' => $this->input('metric'),
-            'operator' => $this->input('operator'),
-            'threshold' => (float) $this->input('threshold'),
+            'name' => $this->name,
+            'metric' => $this->metric,
+            'operator' => $this->operator,
+            'threshold' => $this->threshold,
         ];
     }
 }

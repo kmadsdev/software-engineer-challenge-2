@@ -21,7 +21,7 @@ RUN set -ex \
 
 WORKDIR /opt/www
 COPY composer.json composer.lock ./
-RUN composer install --no-dev --optimize-autoloader
+RUN composer install --optimize-autoloader
 COPY . .
 EXPOSE 9501
 CMD ["php", "bin/hyperf.php", "start"]

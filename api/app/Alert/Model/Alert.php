@@ -4,7 +4,7 @@ namespace App\Alert\Model;
 use Hyperf\DbConnection\Model\Model;
 
 class Alert extends Model {
-    protected string $table = 'alerts';
+    protected ?string $table = 'alerts';
 
     protected array $fillable = [
         'name',

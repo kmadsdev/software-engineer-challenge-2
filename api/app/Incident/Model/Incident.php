@@ -4,9 +4,9 @@ namespace App\Incident\Model;
 use Hyperf\DbConnection\Model\Model;
 
 class Incident extends Model {
-    protected string $table = 'incidents';
+    protected ?string $table = 'incidents';
 
-    public $timestamps = false;
+    public bool $timestamps = false;
 
     protected array $fillable = [
         'metric_name',
