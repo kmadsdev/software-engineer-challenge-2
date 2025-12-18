@@ -15,13 +15,18 @@ ini_set('display_startup_errors', 'on');
 error_reporting(E_ALL);
 date_default_timezone_set('Asia/Shanghai');
 
-Swoole\Runtime::enableCoroutine(true);
+if (class_exists(Swoole\Runtime::class)) {
+	$hookFlags = defined('SWOOLE_HOOK_ALL') ? SWOOLE_HOOK_ALL : 0;
+	Swoole\Runtime::enableCoroutine($hookFlags);
+}
 
 ! defined('BASE_PATH') && define('BASE_PATH', dirname(__DIR__, 1));
 
 require BASE_PATH . '/vendor/autoload.php';
 
-! defined('SWOOLE_HOOK_FLAGS') && define('SWOOLE_HOOK_FLAGS', Hyperf\Engine\DefaultOption::hookFlags());
+if (! defined('SWOOLE_HOOK_FLAGS') && class_exists(Swoole\Coroutine::class)) {
+	define('SWOOLE_HOOK_FLAGS', Hyperf\Engine\DefaultOption::hookFlags());
+}
 
 Hyperf\Di\ClassLoader::init();
 
