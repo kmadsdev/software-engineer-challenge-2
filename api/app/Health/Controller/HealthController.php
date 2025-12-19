@@ -1,15 +1,26 @@
 <?php
 declare(strict_types=1);
 namespace App\Health\Controller;
+use Hyperf\DbConnection\Db;
 use Hyperf\HttpServer\Annotation\Controller;
-use Hyperf\HttpServer\Annotation\RequestMapping;
+use Hyperf\HttpServer\Annotation\GetMapping;
 
-#[Controller(prefix: "health")]
+#[Controller(prefix: 'health')]
 class HealthController {
-    #[RequestMapping(path: "", methods: "GET")]
-    public function check() {
+    #[GetMapping(path: '')]
+    public function check(): array {
+        $dbOk = false;
+        try {
+            Db::select('SELECT 1');
+            $dbOk = true;
+        } catch (\Throwable) {
+            // database unreachable
+        }
+
         return [
-            'status' => 'ok',
+            'status' => $dbOk ? 'ok' : 'degraded',
+            'database' => $dbOk,
+            'timestamp' => date('c'),
         ];
     }
 }
