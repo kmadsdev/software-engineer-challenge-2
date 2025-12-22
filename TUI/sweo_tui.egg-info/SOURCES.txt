@@ -11,6 +11,7 @@ tui/app.py
 tui/components/__init__.py
 tui/components/stat_card.py
 tui/data/__init__.py
+tui/data/api.py
 tui/data/mock.py
 tui/screens/__init__.py
 tui/screens/alerts.py

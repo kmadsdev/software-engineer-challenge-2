@@ -1,75 +1,716 @@
-/* Minimal, modern, low-saturation palette */
+/* ═══════════════════════════════════════════════════════════════════════════
+   SWEO Admin TUI - Tokyo Night Inspired Theme
+   Inspired by: lazygit, k9s, btop, gh-dash
+   ═══════════════════════════════════════════════════════════════════════════ */
 
+/* ─── Color Palette (Tokyo Night) ────────────────────────────────────────── */
+$bg-dark: #0b0e14;
+$bg-main: #0d1117;
+$bg-panel: #161b22;
+$bg-elevated: #1c2128;
+$bg-highlight: #21262d;
+$bg-hover: #30363d;
+
+$border-dim: #21262d;
+$border-default: #30363d;
+$border-bright: #484f58;
+$border-accent: #58a6ff;
+
+$text-primary: #e6edf3;
+$text-secondary: #8b949e;
+$text-muted: #6e7681;
+$text-placeholder: #484f58;
+
+$accent-blue: #58a6ff;
+$accent-cyan: #79c0ff;
+$accent-green: #3fb950;
+$accent-yellow: #d29922;
+$accent-orange: #db6d28;
+$accent-red: #f85149;
+$accent-pink: #db61a2;
+$accent-purple: #a371f7;
+
+/* ─── Base Screen ────────────────────────────────────────────────────────── */
 Screen {
-  background: #0b1020;
-  color: #d6deeb;
+  background: $bg-main;
+  color: $text-primary;
 }
 
-/* Common layouts */
-#dash-alerts, #alerts-table {
-  width: 1fr;
-  padding: 0 1;
+/* ─── Header (App Bar) ───────────────────────────────────────────────────── */
+Header {
+  background: $bg-dark;
+  color: $accent-cyan;
+  text-style: bold;
+  height: 1;
+  dock: top;
 }
 
-#dash-summary, #alerts-detail {
-  width: 42;
-  padding: 0 1;
+/* ─── Footer (Always Visible Help) ───────────────────────────────────────── */
+Footer {
+  background: $bg-dark;
+  color: $text-secondary;
+  height: auto;
+  dock: bottom;
 }
 
-#alerts-detail {
-  border: tall #263155;
-  background: #0f1730;
+Footer > .footer--highlight {
+  background: $accent-blue;
+  color: $bg-dark;
+  text-style: bold;
 }
 
-#header {
-  background: #111a33;
-  color: #d6deeb;
+Footer > .footer--key {
+  background: $bg-elevated;
+  color: $accent-cyan;
+  text-style: bold;
+}
+
+Footer > .footer--description {
+  color: $text-secondary;
+}
+
+/* ─── Main Layout ────────────────────────────────────────────────────────── */
+#main-container {
+  width: 100%;
+  height: 100%;
 }
 
 #sidebar {
-  background: #0f1730;
-  color: #d6deeb;
+  width: 22;
+  background: $bg-panel;
+  border-right: solid $border-dim;
+  padding: 1 1;
 }
 
 #content {
-  background: #0b1020;
+  width: 1fr;
+  background: $bg-main;
+  padding: 0;
 }
 
-/* Subtle accent */
+/* ─── Sidebar Navigation ─────────────────────────────────────────────────── */
+.sidebar-title {
+  color: $accent-cyan;
+  text-style: bold;
+  text-align: center;
+  padding: 0 0 1 0;
+}
+
+.sidebar-nav {
+  padding: 0;
+}
+
+.nav-item {
+  padding: 0 1;
+  height: 1;
+  color: $text-secondary;
+}
+
+.nav-item:hover {
+  background: $bg-highlight;
+  color: $text-primary;
+}
+
+.nav-item.-active {
+  background: $bg-elevated;
+  color: $accent-blue;
+  text-style: bold;
+}
+
+.nav-key {
+  color: $accent-yellow;
+  text-style: bold;
+  width: 3;
+}
+
+/* ─── Screen Headers ─────────────────────────────────────────────────────── */
+.screen-header {
+  background: $bg-panel;
+  border-bottom: solid $border-dim;
+  padding: 1 2;
+  height: auto;
+}
+
+.screen-title {
+  color: $accent-cyan;
+  text-style: bold;
+  text-align: left;
+}
+
+.screen-subtitle {
+  color: $text-secondary;
+  text-style: italic;
+}
+
+.screen-breadcrumb {
+  color: $text-muted;
+}
+
+/* ─── Status Indicators ──────────────────────────────────────────────────── */
+.status-online {
+  color: $accent-green;
+  text-style: bold;
+}
+
+.status-offline {
+  color: $accent-red;
+  text-style: bold;
+}
+
+.status-warning {
+  color: $accent-yellow;
+  text-style: bold;
+}
+
 .-accent {
-  color: #7aa2f7;
+  color: $accent-blue;
+  text-style: bold;
 }
 
 .-muted {
-  color: #96a3b2;
+  color: $text-secondary;
 }
 
-/* Tables */
+.-success {
+  color: $accent-green;
+}
+
+.-error {
+  color: $accent-red;
+}
+
+.-warning {
+  color: $accent-yellow;
+}
+
+.-highlight {
+  color: $accent-cyan;
+  text-style: bold;
+}
+
+/* ─── Panels / Cards ─────────────────────────────────────────────────────── */
+.panel {
+  background: $bg-panel;
+  border: solid $border-dim;
+  padding: 1 2;
+  margin: 0 0 1 0;
+}
+
+.panel-header {
+  color: $accent-cyan;
+  text-style: bold;
+  border-bottom: solid $border-dim;
+  padding: 0 0 1 0;
+  margin: 0 0 1 0;
+}
+
+.panel-content {
+  color: $text-primary;
+}
+
+/* ─── Data Tables ────────────────────────────────────────────────────────── */
 DataTable {
-  background: #0b1020;
+  background: $bg-main;
+  scrollbar-background: $bg-panel;
+  scrollbar-color: $border-default;
+  scrollbar-color-hover: $accent-blue;
+  scrollbar-color-active: $accent-cyan;
 }
 
 DataTable > .datatable--header {
-  background: #111a33;
-  color: #d6deeb;
+  background: $bg-elevated;
+  color: $accent-cyan;
+  text-style: bold;
 }
 
-/* Buttons */
+DataTable > .datatable--cursor {
+  background: $accent-blue;
+  color: $bg-dark;
+  text-style: bold;
+}
+
+DataTable > .datatable--hover {
+  background: $bg-hover;
+}
+
+DataTable:focus > .datatable--cursor {
+  background: $accent-blue;
+  color: $bg-dark;
+}
+
+DataTable > .datatable--even-row {
+  background: $bg-main;
+}
+
+DataTable > .datatable--odd-row {
+  background: $bg-panel;
+}
+
+/* ─── Buttons ────────────────────────────────────────────────────────────── */
 Button {
-  background: #111a33;
-  border: tall #263155;
+  background: $bg-elevated;
+  border: solid $border-default;
+  color: $text-primary;
+  margin: 0 1;
+  min-width: 12;
 }
 
 Button:hover {
-  border: tall #7aa2f7;
+  background: $bg-hover;
+  border: solid $accent-blue;
+  color: $accent-cyan;
+}
+
+Button:focus {
+  border: solid $accent-blue;
 }
 
 Button.-primary {
-  background: #16224a;
-  border: tall #7aa2f7;
+  background: #1f3d5c;
+  border: solid $accent-blue;
+  color: $accent-cyan;
 }
 
+Button.-primary:hover {
+  background: #264d73;
+}
+
+Button.-success {
+  background: #1a4d2e;
+  border: solid $accent-green;
+  color: $accent-green;
+}
+
+Button.-success:hover {
+  background: #236b3e;
+}
+
+Button.-error {
+  background: #4d1a1a;
+  border: solid $accent-red;
+  color: $accent-red;
+}
+
+Button.-error:hover {
+  background: #662222;
+}
+
+Button.-warning {
+  background: #4d3d1a;
+  border: solid $accent-yellow;
+  color: $accent-yellow;
+}
+
+/* ─── Input Fields ───────────────────────────────────────────────────────── */
 Input {
-  background: #0f1730;
-  border: tall #263155;
+  background: $bg-elevated;
+  border: solid $border-default;
+  color: $text-primary;
+  margin: 0 0 1 0;
+  padding: 0 1;
+}
+
+Input:focus {
+  border: solid $accent-blue;
+  background: $bg-panel;
+}
+
+Input.-invalid {
+  border: solid $accent-red;
+}
+
+Input > .input--placeholder {
+  color: $text-placeholder;
+}
+
+/* ─── Select Dropdowns ───────────────────────────────────────────────────── */
+Select {
+  background: $bg-elevated;
+  border: solid $border-default;
+  margin: 0 0 1 0;
+}
+
+Select:focus {
+  border: solid $accent-blue;
+}
+
+SelectCurrent {
+  background: $bg-elevated;
+}
+
+SelectOverlay {
+  background: $bg-panel;
+  border: solid $border-default;
+}
+
+/* ─── Labels ─────────────────────────────────────────────────────────────── */
+Label {
+  color: $text-secondary;
+  padding: 0 0 0 0;
+  margin: 0 0 0 0;
+}
+
+/* ─── Static Text ────────────────────────────────────────────────────────── */
+Static {
+  padding: 0;
+}
+
+/* ─── Rules (Dividers) ───────────────────────────────────────────────────── */
+Rule {
+  color: $border-dim;
+  margin: 1 0;
+}
+
+Rule.-horizontal {
+  color: $border-dim;
+}
+
+/* ─── Scrollable Containers ──────────────────────────────────────────────── */
+ScrollableContainer {
+  scrollbar-background: $bg-panel;
+  scrollbar-color: $border-default;
+  scrollbar-color-hover: $accent-blue;
+  scrollbar-color-active: $accent-cyan;
+}
+
+VerticalScroll {
+  scrollbar-background: $bg-panel;
+  scrollbar-color: $border-default;
+  scrollbar-color-hover: $accent-blue;
+}
+
+/* ─── Markdown ───────────────────────────────────────────────────────────── */
+Markdown {
+  margin: 1 2;
+  background: $bg-main;
+}
+
+MarkdownH1 {
+  color: $accent-cyan;
+  text-style: bold;
+  border-bottom: solid $border-dim;
+  padding: 0 0 1 0;
+  margin: 0 0 1 0;
+}
+
+MarkdownH2 {
+  color: $accent-blue;
+  text-style: bold;
+  margin: 1 0;
+}
+
+MarkdownH3 {
+  color: $accent-purple;
+  text-style: bold;
+}
+
+MarkdownBlockQuote {
+  background: $bg-panel;
+  border-left: outer $accent-blue;
+  padding: 0 1;
+  margin: 1 0;
+}
+
+MarkdownBulletList {
+  margin: 0 0 0 2;
+}
+
+MarkdownTable {
+  margin: 1 0;
+}
+
+MarkdownTH {
+  background: $bg-elevated;
+  color: $accent-cyan;
+  text-style: bold;
+}
+
+MarkdownTD {
+  padding: 0 1;
+}
+
+MarkdownFence {
+  background: $bg-panel;
+  color: $accent-green;
+  margin: 1 0;
+  padding: 1;
+}
+
+/* ─── Notifications / Toast ──────────────────────────────────────────────── */
+Toast {
+  background: $bg-elevated;
+  border: solid $border-default;
+  color: $text-primary;
+}
+
+Toast.-information {
+  border-left: outer $accent-blue;
+}
+
+Toast.-warning {
+  border-left: outer $accent-yellow;
+}
+
+Toast.-error {
+  border-left: outer $accent-red;
+}
+
+/* ─── Dashboard Layout ───────────────────────────────────────────────────── */
+#dash-container {
+  width: 100%;
+  height: 100%;
+  padding: 1;
+}
+
+#dash-header {
+  height: auto;
+  padding: 0 0 1 0;
+}
+
+#dash-main {
+  height: 1fr;
+}
+
+#dash-alerts {
+  width: 1fr;
+  padding: 0 1 0 0;
+}
+
+#dash-summary {
+  width: 40;
+  background: $bg-panel;
+  border: solid $border-dim;
+  padding: 1;
+}
+
+.summary-section {
+  margin: 0 0 1 0;
+}
+
+.summary-title {
+  color: $accent-cyan;
+  text-style: bold;
+  border-bottom: dashed $border-dim;
+  margin: 0 0 1 0;
+}
+
+.summary-value {
+  color: $accent-green;
+  text-style: bold;
+}
+
+/* ─── Alerts Screen Layout ───────────────────────────────────────────────── */
+#alerts-layout {
+  height: 1fr;
+}
+
+#alerts-table {
+  width: 1fr;
+  padding: 0 1 0 0;
+}
+
+#alerts-detail {
+  width: 44;
+  background: $bg-panel;
+  border: solid $border-dim;
+  padding: 1;
+}
+
+#alerts-detail-text {
+  padding: 0;
+}
+
+/* ─── Incidents Screen Layout ────────────────────────────────────────────── */
+#incidents-layout {
+  height: 1fr;
+}
+
+#incidents-table {
+  width: 1fr;
+  padding: 0 1 0 0;
+}
+
+#incidents-detail {
+  width: 50;
+  background: $bg-panel;
+  border: solid $border-dim;
+  padding: 1;
+}
+
+#incidents-detail-text {
+  padding: 0;
+}
+
+/* ─── Health Screen ──────────────────────────────────────────────────────── */
+#health-content {
+  padding: 1;
+  height: 1fr;
+}
+
+#health-status {
+  padding: 1;
+}
+
+/* ─── Metrics Ingest Screen ──────────────────────────────────────────────── */
+#metrics-layout {
+  height: 1fr;
+  padding: 1;
+}
+
+#ingest-form {
+  width: 1fr;
+  max-width: 60;
+  padding: 0 2 0 0;
+}
+
+#ingest-result {
+  width: 1fr;
+  background: $bg-panel;
+  border: solid $border-dim;
+  padding: 1;
+}
+
+#form-buttons {
+  margin: 1 0;
+  height: auto;
+}
+
+#form-error {
+  color: $accent-red;
+  height: auto;
+  min-height: 1;
+}
+
+#result-text {
+  padding: 0;
+}
+
+#alerts-ref {
+  padding: 0;
+}
+
+/* ─── Create Alert Screen ────────────────────────────────────────────────── */
+#create-alert-container {
+  padding: 1 2;
+  max-width: 80;
+}
+
+.form-group {
+  margin: 0 0 1 0;
+}
+
+/* ─── Help Screen ────────────────────────────────────────────────────────── */
+#help-container {
+  padding: 0;
+  height: 1fr;
+}
+
+/* ─── Contextual Help Bar ────────────────────────────────────────────────── */
+.help-bar {
+  background: $bg-dark;
+  color: $text-secondary;
+  height: 1;
+  dock: bottom;
+  padding: 0 1;
+}
+
+.help-key {
+  background: $bg-elevated;
+  color: $accent-yellow;
+  text-style: bold;
+  padding: 0 1;
+}
+
+.help-desc {
+  color: $text-muted;
+  padding: 0 2 0 0;
+}
+
+/* ─── ASCII Art / Branding ───────────────────────────────────────────────── */
+.ascii-logo {
+  color: $accent-cyan;
+  text-align: center;
+}
+
+/* ─── Progress / Loading ─────────────────────────────────────────────────── */
+LoadingIndicator {
+  color: $accent-blue;
+}
+
+ProgressBar > .bar--bar {
+  color: $accent-green;
+}
+
+ProgressBar > .bar--complete {
+  color: $accent-cyan;
+}
+
+/* ─── Tabs ───────────────────────────────────────────────────────────────── */
+Tabs {
+  background: $bg-panel;
+  border-bottom: solid $border-dim;
+}
+
+Tab {
+  background: $bg-panel;
+  color: $text-secondary;
+  padding: 0 2;
+}
+
+Tab:hover {
+  background: $bg-highlight;
+  color: $text-primary;
+}
+
+Tab.-active {
+  background: $bg-elevated;
+  color: $accent-blue;
+  text-style: bold;
+  border-bottom: solid $accent-blue;
+}
+
+/* ─── List Items ─────────────────────────────────────────────────────────── */
+ListItem {
+  background: transparent;
+  padding: 0 1;
+}
+
+ListItem:hover {
+  background: $bg-highlight;
+}
+
+ListView > ListItem.-highlight {
+  background: $accent-blue;
+  color: $bg-dark;
+}
+
+/* ─── Tree View ──────────────────────────────────────────────────────────── */
+Tree {
+  background: $bg-main;
+}
+
+Tree > .tree--cursor {
+  background: $accent-blue;
+  color: $bg-dark;
+}
+
+/* ─── Checkbox / Switch ──────────────────────────────────────────────────── */
+Checkbox {
+  background: transparent;
+}
+
+Checkbox > .toggle--button {
+  background: $bg-elevated;
+}
+
+Checkbox.-on > .toggle--button {
+  background: $accent-green;
+}
+
+/* ─── RichLog ────────────────────────────────────────────────────────────── */
+RichLog {
+  background: $bg-panel;
+  scrollbar-background: $bg-panel;
+  scrollbar-color: $border-default;
+  padding: 1;
 }
