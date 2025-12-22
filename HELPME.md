@@ -11,23 +11,38 @@ This repo is Docker-first. The authoritative backend is the Hyperf API in `api/`
 ## Quick start (recommended)
 From the repo root `swe-challenge/`:
 
+### Start backend
 ```bash
-docker compose up -d --build
+docker compose up -d
 ```
-
+```bash
+docker exec sweo-api php bin/hyperf.php migrate
+```
 Confirm everything is up:
-
 ```bash
 docker compose ps
 ```
+### Run TUI
+```bash
+cd TUI
+```
+```bash
+source .venv/bin/activate
+```
+```bash
+python -m tui
+```
+
 
 Expected services/containers:
 - `api` → container `sweo-api` (Hyperc/Hyperf HTTP server)
 - `db` → container `sweo-db` (MySQL)
 - `metric-generator` → container `sweo-metric-generator` (sends metrics periodically)
 
+
+
 ## API endpoints (smoke checks)
-The API is exposed on `http://localhost:9501`.
+The API is exposed on [http://localhost:9501](http://localhost:9501)
 
 ### Root endpoint
 ```bash
@@ -60,7 +75,6 @@ curl -i -X POST http://localhost:9501/metrics/ingest \
 
 ## Viewing logs
 From repo root:
-
 ```bash
 docker compose logs -f api
 docker compose logs -f db
@@ -73,17 +87,14 @@ docker logs -f sweo-api
 ```
 
 ## Running tests (two options)
-
 ### Option A: Run tests inside the API container (recommended)
 This avoids local PHP/Swoole installation issues.
-
 ```bash
 docker exec -i sweo-api sh -lc 'cd /opt/www && composer test'
 ```
 
 ### Option B: Run tests on the host (API folder)
 If you already have PHP >= 8.3 with Swoole installed locally:
-
 ```bash
 cd api
 composer install
@@ -91,7 +102,6 @@ composer test
 ```
 
 ## Common issues & fixes
-
 ### "docker compose" fails to parse YAML
 Validate the compose file:
 ```bash
@@ -121,4 +131,3 @@ docker compose up -d --build
 - The API listens on `0.0.0.0:9501` inside the container and is published to `localhost:9501`.
 - The API container bind-mounts `./api` to `/opt/www` for fast iteration.
 - MySQL defaults (from compose): database `hyperf`, user `root`, empty password.
-
