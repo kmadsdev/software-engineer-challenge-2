@@ -29,7 +29,7 @@ class CreateAlertScreen(Screen):
 
     BINDINGS = [
         Binding("escape", "go_back", "Cancel", priority=True),
-        Binding("ctrl+enter", "submit", "Create", show=False),
+        Binding("ctrl+s", "submit", "Submit", priority=True),
         Binding("tab", "focus_next", "Next", show=False),
         Binding("shift+tab", "focus_previous", "Previous", show=False),
     ]
@@ -141,10 +141,11 @@ class CreateAlertScreen(Screen):
             Static(
                 "─── Tips ─────────────────────────────────────────\n"
                 "  • Tab to move between fields\n"
-                "  • Enter to create from any field\n"
+                "  • Enter in any input to submit\n"
+                "  • Ctrl+S to submit from anywhere\n"
                 "  • Escape to cancel and go back\n"
                 "\n"
-                "─── Example Alerts ───────────────────────────────\n"
+                "─── Example Alerts ───────────────────────────\n"
                 "  • High CPU: cpu_usage > 80\n"
                 "  • Memory Critical: memory_percent >= 90\n"
                 "  • Slow Response: response_time > 500\n"

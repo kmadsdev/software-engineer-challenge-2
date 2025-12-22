@@ -216,8 +216,8 @@ class AlertsScreen(Screen):
                     "",
                     "─── Actions ──────────────────────",
                     "",
-                    f"  \[e] {'Disable' if alert.enabled else 'Enable'} this alert",
-                    "  \[x] Remove this alert",
+                    f"  \\[e] {'Disable' if alert.enabled else 'Enable'} this alert",
+                    "  \\[x] Remove this alert",
                 ])
             )
         else:

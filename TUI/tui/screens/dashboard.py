@@ -70,7 +70,7 @@ class DashboardScreen(Screen):
         status = "🟢 API Connected" if api_online else "🔴 Offline Mode"
         return Static(
             f"Dashboard Overview  │  {status}\n"
-            "Press \[?] for help, \[r] to refresh",
+            "Press \\[?] for help, \\[r] to refresh",
             classes="screen-title",
         )
 
@@ -156,12 +156,12 @@ class DashboardScreen(Screen):
                 top_lines,
                 "",
                 "─── Quick Actions ────────",
-                "  \[a] Manage Alerts",
-                "  \[i] View Incidents",
-                "  \[m] Ingest Metric",
-                "  \[h] System Health",
-                "  \[b] Database Browser",
-                "  \[?] Help / Docs",
+                "  \\[a] Manage Alerts",
+                "  \\[i] View Incidents",
+                "  \\[m] Ingest Metric",
+                "  \\[h] System Health",
+                "  \\[b] Database Browser",
+                "  \\[?] Help / Docs",
             ]),
             classes="panel",
         )

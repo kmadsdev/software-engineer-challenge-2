@@ -30,6 +30,7 @@ your observability platform.
 | `i` | Incidents | View triggered incidents |
 | `m` | Metrics | Send metrics to test alerts |
 | `h` | Health | System status and diagnostics |
+| `b` | Database | Browse raw MySQL tables |
 | `?` / `F1` | Help | This help screen |
 | `r` | Refresh | Reload current screen data |
 | `q` | Quit | Exit the application |
@@ -38,10 +39,9 @@ your observability platform.
 
 | Key | Action |
 |-----|--------|
-| `↑` / `k` | Move cursor up |
-| `↓` / `j` | Move cursor down |
-| `←` / `→` | Move cursor left/right |
-| `Enter` / `Return` | Select / Confirm |
+| `↑` / `↓` | Move cursor up/down |
+| `←` / `→` | Move cursor left/right (in tables) |
+| `Enter` | Select / Confirm |
 | `Escape` | Cancel / Go back |
 | `Tab` | Next field (in forms) |
 | `Shift+Tab` | Previous field |
@@ -83,7 +83,7 @@ This alert triggers when `cpu_usage > 80`.
 |-----|--------|
 | `n` | Create new alert |
 | `e` | Toggle enable/disable |
-| `Delete` | Remove alert |
+| `x` | Delete alert |
 | `Enter` | View details |
 | `↑` `↓` | Navigate list |
 
@@ -120,7 +120,7 @@ Incidents are automatically created when metric values trigger alert conditions.
 | Key | Action |
 |-----|--------|
 | `Enter` | View details |
-| `Delete` | Remove incident |
+| `x` | Delete incident |
 | `↑` `↓` | Navigate list |
 
 ---
@@ -128,6 +128,16 @@ Incidents are automatically created when metric values trigger alert conditions.
 ## 📈 Metrics Ingestion
 
 Send metric values to test your alert rules.
+
+### Form Navigation
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Next field |
+| `Shift+Tab` | Previous field |
+| `Enter` | Submit form (from any input) |
+| `Ctrl+S` | Submit form (from anywhere) |
+| `Escape` | Cancel and go back |
 
 ### Payload Format
 
@@ -148,6 +158,36 @@ Send metric values to test your alert rules.
 | `response_time` | 0-5000 (ms) |
 | `error_rate` | 0-100 (percent) |
 | `throughput` | 0-10000 (req/s) |
+
+---
+
+## 🗄️ Database Browser
+
+View raw MySQL tables directly from the TUI.
+
+### Available Tables
+
+| Key | Table |
+|-----|-------|
+| `1` | alerts |
+| `2` | incidents |
+
+### Navigation
+
+| Key | Action |
+|-----|--------|
+| `↑` `↓` | Navigate rows |
+| `←` `→` | Navigate columns |
+| `1` / `2` | Switch tables |
+| `r` | Refresh data |
+
+### Schema
+
+**alerts table:**
+- id, name, metric, operator, threshold, enabled, created_at, updated_at
+
+**incidents table:**
+- id, alert_id, app_name, metric_name, value, created_at
 
 ---
 
@@ -252,6 +292,8 @@ The TUI uses a **Tokyo Night** inspired color palette:
 4. **Press r** anytime to refresh data
 5. **Press ?** for help from any screen
 6. **The footer** always shows available actions
+7. **Press x** to delete items (not Delete key)
+8. **Ctrl+S** submits forms from anywhere
 
 ---
 

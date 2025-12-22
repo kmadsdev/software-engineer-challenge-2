@@ -22,7 +22,7 @@ class MetricsIngestScreen(Screen):
 
     BINDINGS = [
         Binding("escape", "go_back", "Back", priority=True),
-        Binding("ctrl+enter", "submit", "Submit", show=False),
+        Binding("ctrl+s", "submit", "Send", priority=True),
         Binding("tab", "focus_next", "Next Field", show=False),
         Binding("shift+tab", "focus_previous", "Previous", show=False),
     ]
@@ -119,9 +119,10 @@ class MetricsIngestScreen(Screen):
             ),
             Static(""),
             Static(
-                "─── Tips ────────────────────────────────────\n"
+                "─── Tips ──────────────────────────────\n"
                 "  • Tab to move between fields\n"
-                "  • Enter to submit from any field\n"
+                "  • Enter in any input to send\n"
+                "  • Ctrl+S to send from anywhere\n"
                 "  • Check alerts reference for thresholds",
                 classes="-muted",
             ),

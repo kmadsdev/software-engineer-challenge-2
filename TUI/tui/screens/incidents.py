@@ -59,7 +59,7 @@ class IncidentsScreen(Screen):
                 with Vertical(id="incidents-table"):
                     yield Static("🚨 All Incidents", classes="-accent")
                     yield Static(
-                        "↑↓ Navigate │ Enter: Details │ x: Delete │ \[r] Refresh",
+                        "↑↓ Navigate │ Enter: Details │ x: Delete │ \\[r] Refresh",
                         classes="-muted",
                     )
                     yield self._table(api_online)
@@ -138,9 +138,9 @@ class IncidentsScreen(Screen):
                 "",
                 "─── Actions ──────────────────────────",
                 "",
-                "  \[Enter] View full details",
-                "  \[x] Remove incident",
-                "  \[m] Go to metrics ingestion",
+                "  \\[Enter] View full details",
+                "  \\[x] Remove incident",
+                "  \\[m] Go to metrics ingestion",
             ]),
             id="incidents-detail-text",
             classes="-muted",

@@ -20,6 +20,7 @@ from textual.widgets import Footer, Header, Static
 from tui.data import api
 from tui.screens.alerts import AlertsScreen
 from tui.screens.dashboard import DashboardScreen
+from tui.screens.database import DatabaseScreen
 from tui.screens.health import HealthScreen
 from tui.screens.help import HelpScreen
 from tui.screens.incidents import IncidentsScreen
@@ -47,6 +48,7 @@ class SweoApp(App):
         Binding("i", "go_incidents", "Incidents", priority=True),
         Binding("m", "go_metrics", "Metrics", priority=True),
         Binding("h", "go_health", "Health", priority=True),
+        Binding("b", "go_database", "Database", priority=True),
         # Actions
         Binding("r", "refresh", "Refresh", priority=True),
         Binding("question_mark", "go_help", "Help", key_display="?"),
@@ -84,17 +86,18 @@ class SweoApp(App):
             "\n".join([
                 "─── Navigation ───",
                 "",
-                " [d] Dashboard",
-                " [a] Alerts",
-                " [i] Incidents",
-                " [m] Ingest Metric",
-                " [h] Health",
+                " \\[d] Dashboard",
+                " \\[a] Alerts",
+                " \\[i] Incidents",
+                " \\[m] Ingest Metric",
+                " \\[h] Health",
+                " \\[b] Database",
                 "",
                 "─── Actions ──────",
                 "",
-                " [r] Refresh",
-                " [?] Help",
-                " [q] Quit",
+                " \\[r] Refresh",
+                " \\[?] Help",
+                " \\[q] Quit",
                 "",
                 "─── Tips ─────────",
                 "",
@@ -162,6 +165,12 @@ class SweoApp(App):
         self._update_status()
         self._swap_screen(HealthScreen(), "health")
 
+    def action_go_database(self) -> None:
+        """Navigate to Database browser."""
+        self._check_api()
+        self._update_status()
+        self._swap_screen(DatabaseScreen(), "database")
+
     def action_go_help(self) -> None:
         """Navigate to Help screen."""
         self._swap_screen(HelpScreen(), "help")
@@ -179,6 +188,7 @@ class SweoApp(App):
             "incidents": IncidentsScreen,
             "metrics": MetricsIngestScreen,
             "health": HealthScreen,
+            "database": DatabaseScreen,
             "help": HelpScreen,
         }
 
