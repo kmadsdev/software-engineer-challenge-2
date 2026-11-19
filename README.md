@@ -1,6 +1,6 @@
 # Software Engineer Challenge
 
-## Acess the repository
+## Access the repository
 ```
 git clone
 ```
